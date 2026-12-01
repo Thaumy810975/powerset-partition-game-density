@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb}
+\usepackage[a4paper,hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A density bound for the powerset partition game}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A density bound for the powerset partition game}
+\author{Zhang Weizhi\\Capital Medical University}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Wiesner's conjecture asks whether, for any partition of the nonempty
+subsets of an \(n\)-point set into \(m\) blocks, a legal play can activate
+at least \(\lceil m/2\rceil\) blocks. We prove this whenever
+\(m\ge 2^{\lceil (n-3)/2+\sqrt{(n-1)\log(n)/2}\rceil}-2\) for \(n\ge4\).
+An exact binomial criterion gives better bounds for many ground-set sizes.
+\end{abstract}
+
+\section{The game and the bounds}
+
+Partition the nonempty subsets of an \(n\)-point set \(V\) into \(m\)
+nonempty blocks. For the chosen set \(J\), call a block active when
+at least one of its members meets \(J\). The first point can be chosen
+freely. A later point must come from a nonempty member of an active
+block that avoids \(J\). Play terminates when no move is possible
+\cite{question}. A legal prefix can always be extended to a terminal
+play, since each move increases \(|J|\) and \(|J|\le n\). Its active
+blocks remain active throughout the extension.
+
+\begin{theorem}\label{main}
+For \(n\ge4\), put
+\[
+ d=\left\lfloor\frac{n-1}{2}
+       -\sqrt{\frac{n-1}{2}\log n}\right\rfloor .
+\]
+If \(m\ge 2^{n-d-2}-2\), then at least \(\lceil m/2\rceil\) blocks
+can be activated. The same assertion holds for any integer
+\(0\le d\le n-3\) satisfying
+\[
+ n\sum_{i=0}^d \binom{n-1}{i}\le 2^{n-1}+1. \tag{1}
+\]
+\end{theorem}
+
+For the displayed floor, the exponent is
+\[
+ n-d-2=\left\lceil (n-3)/2+\sqrt{(n-1)\log(n)/2}\right\rceil .
+\]
+The exponent differs from \(n/2\) by \(O(\sqrt{n\log n})\).
+
+\section{Counting witnesses for moves}
+
+For a member \(B\), let \(U(B)\) be the union of its block. Let \(N=2^n-1\)
+be the number of members. Define the nonnegative integer
+\[
+ W=\sum_{B\ne\varnothing}|U(B)\setminus B|.
+\]
+At most \(m\) members equal their block union, because each block
+has one union and each subset appears once in the partition.
+Every other member contributes at least one, so \(W\ge N-m\).
+
+\begin{lemma}\label{witness}
+If there is no legal prefix of length \(k\), where \(3\le k\le n\),
+then \(W\le n\sum_{i=0}^{k-3}\binom{n-1}{i}\).
+\end{lemma}
+
+\begin{proof}
+For each \(x\in V\), let \(\mathcal D_x\) consist of the nonempty
+members \(B\) such that \(x\in U(B)\setminus B\). Then
+\(W=\sum_{x\in V}|\mathcal D_x|\) by counting all pairs \((x,B)\).
+From a start at \(x\), every member of \(\mathcal D_x\) can
+witness a move when it avoids the chosen points.
+
+If the traces \(\{B\cap T:B\in\mathcal D_x\}\) on a set
+\(T\subseteq V\setminus\{x\}\) of size \(k-2\) include all subsets
+of \(T\), each \(y\in T\) can be selected using a witness with trace
+\(\{y\}\). Such a witness avoids \(x\) and every previously selected
+point in \(T\). After selecting the \(k-2\) points, the witness
+with empty trace is a nonempty set avoiding \(x\) and \(T\).
+It allows a \(k\)-th move, contrary to the hypothesis.
+Thus \(\mathcal D_x\) shatters no set of size \(k-2\).
+
+The Sauer--Shelah counting bound \cite{sauer,shelah} gives
+\(|\mathcal D_x|\le\sum_{i=0}^{k-3}\binom{n-1}{i}\).
+For completeness, on \(q\) coordinates a family that shatters
+no set of size \(r+1\) has at most \(\sum_{i=0}^r\binom qi\)
+members. Split it by presence of one coordinate and delete that
+coordinate to get families \(A\) and \(C\). The union \(A\cup C\)
+shatters no \((r+1)\)-set, since each trace lifts to an original
+trace. The intersection \(A\cap C\) shatters no \(r\)-set,
+since each trace can be lifted with either choice of the deleted
+coordinate. Add the induction bounds for the union and intersection
+using Pascal's identity. The initial cases are \(q=0\), where there is
+at most one member, and \(r=-1\), where the family is empty because every
+nonempty family shatters the empty set. When \(r\ge q\), the full cube
+has exactly the stated bound. Summing over starts proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{score}
+A prefix with \(k\) chosen points reaches the target if
+\(m\ge T_k=2^{n-k+1}-2\). For \(n\ge2\) the target is reachable
+whenever \(m\ge T_2\).
+\end{lemma}
+\begin{proof}
+Each inactive block has a distinct nonempty member among the
+\(2^{n-k}-1\) nonempty subsets of the unchosen points. Thus there
+are at most \(2^{n-k}-1\) inactive blocks. The inequality on \(m\)
+gives \(2^{n-k}-1\le\lfloor m/2\rfloor\). If every block is a
+singleton, a first point activates \(2^{n-1}=\lceil m/2\rceil\)
+blocks. Otherwise take distinct members \(A,B\) of one block,
+ordered so some \(x\in A\setminus B\). Start at \(x\), then choose
+a point from \(B\). This is a legal two-point prefix, so the first
+assertion applies when \(m\ge T_2\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First assume (1), and set \(k=d+3\). A \(k\)-point prefix
+suffices by Lemma~\ref{score} and the assumed lower bound on \(m\).
+If there is no such prefix, Lemma~\ref{witness} and \(W\ge N-m\)
+give \(m\ge N-(2^{n-1}+1)=T_2\), and the two-point result applies.
+
+To check (1) for the displayed floor, put \(q=n-1\) and let \(X\)
+be the number of heads in \(q\) independent fair coin tosses.
+For \(t=\sqrt{q\log n/2}>0\), one has
+\[
+ 2^{-q}\sum_{i=0}^{\lfloor q/2-t\rfloor}\binom qi
+ =\Pr(X\le q/2-t)\le e^{-2t^2/q}=\frac1n .
+\]
+Indeed, for \(u>0\), Markov's inequality bounds this probability by
+\[
+ e^{-ut}\mathbb E[e^{u(q/2-X)}]=e^{-ut}\cosh(u/2)^q.
+\]
+The power series for \(\cosh y\) is bounded by that for \(e^{y^2/2}\)
+because \((2j)!=2^j j!\prod_{i=1}^j(2i-1)\ge2^j j!\) for each \(j\ge0\).
+Substituting \(u=4t/q\) gives the inequality.
+For \(n\ge4\), \((n-1)/2\ge\log n\), since this holds at \(4\) and
+the difference increases for real \(n\ge4\). Thus \(d\ge0\);
+also \(d<q/2\le n-2\), hence \(d\le n-3\).
+Multiplying the probability bound by \(n2^q\) gives (1).
+\end{proof}
+
+\section{An exact iteration for finite sizes}
+
+For \(0\le H\le N\), let \(S_n(H)\) be the sum of the \(H\) largest
+cardinalities of distinct nonempty subsets of \(V\).
+If \(m\le H\), then
+\[
+ W\ge L(n,H):=\max\{N-H,\ 2N-2H-S_n(H)\}. \tag{2}
+\]
+At most \(H\) members have distance zero from their block union.
+A distance-one member has the form \(U\setminus\{x\}\) with \(x\in U\)
+for a block union \(U\). The sum of the distinct union sizes is at
+most \(S_n(H)\), so this bounds the number of distance-one members.
+Each remaining member contributes at least two, proving (2).
+
+Suppose the target is reachable for all \(m\ge T_k\) at a fixed \(n\),
+where \(2\le k<n\). It is reachable for all \(m\ge T_{k+1}\) if
+\[
+  L(n,T_k-1)>n\sum_{i=0}^{k-2}\binom{n-1}{i}. \tag{3}
+\]
+For \(T_{k+1}\le m<T_k\), (2) and (3) contradict the bound of
+Lemma~\ref{witness} for a missing \((k+1)\)-point prefix.
+Lemma~\ref{score} then gives the target, and \(m\ge T_k\) was assumed.
+We initialize this iteration with \(T_5\) for \(n\ge7\) using
+the previous result \cite{previous}. Sample exact outcomes are
+\begin{center}
+\begin{tabular}{r|rrrrrrrr}
+\(n\) & 8&10&12&16&20&32&64&128\\\hline
+\(k\) reached & 5&6&6&8&10&14&27&55\\
+\(\log_2(T_k+2)\)&4&5&7&9&11&19&38&74
+\end{tabular}
+\end{center}
+The verification program computes \(S_n(H)\) by taking entire
+cardinality levels until fewer sets are needed. It uses integers for
+(1)--(3) and independently compares the binomial tail obtained by
+counting small subsets with direct subset enumeration.
+
+In particular, \(T_6=2^{n-5}-2\) works for every \(n\ge10\).
+For \(n=10,11\), (3) with \(k=5\) gives respectively \(1429>1300\)
+and \(2764>1936\) using (2). For \(n\ge12\) let
+\(P(n)=n\sum_{i=0}^3\binom{n-1}{i}\).
+Here \(P(12)=2784<15\cdot 2^8\). Each term
+\(n\binom{n-1}{i}\), \(0\le i\le3\), grows by the ratio
+\((n+1)/(n-i)<2\) for \(n\ge12\).
+Therefore \(P(n)<15\cdot2^{n-4}\) for all such \(n\).
+The first term of (2) with \(H=T_5-1\) is
+\(15\cdot2^{n-4}+2\), so (3) holds.
+
+\section*{Scope and AI assistance}
+The first cases beyond these certificates include \(n=8\) and
+\(9\le m\le13\). The proofs give sufficient ranges for the original
+conjecture, which remains unresolved here for general \(n,m\).
+Zhang Weizhi (Capital Medical University) directed the investigation.
+OpenAI Codex developed the proof and verification program and drafted
+this note. Independent human review has not been recorded.
+
+\begin{thebibliography}{9}
+\bibitem{question} F. Wiesner, \emph{Improved conjecture about partitions
+of the powerset without the empty set}, MathOverflow 455120 (2023).
+\href{https://mathoverflow.net/questions/455120}{Original question}.
+\bibitem{sauer} N. Sauer, On the density of families of sets,
+\emph{J. Combin. Theory Ser. A} 13 (1972), 145--147.
+\href{https://doi.org/10.1016/0097-3165(72)90019-2}{DOI}.
+\bibitem{shelah} S. Shelah, A combinatorial problem, stability and order
+for models and theories in infinitary languages,
+\emph{Pacific J. Math.} 41 (1972), 247--261.
+\href{https://doi.org/10.2140/pjm.1972.41.247}{DOI}.
+\bibitem{previous} \emph{Long legal plays in the powerset partition game},
+technical note (2026).
+\href{https://github.com/Thaumy810975/powerset-partition-game-seven}{Repository}.
+\end{thebibliography}
+\end{document}
